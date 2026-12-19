@@ -314,16 +314,16 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;back
 <!-- CHANGE-WINDOW REPLAY (moved out of the hero) -->
 <section class="section" id="replay">
   <div class="wrap" style="text-align:center">
-    <span class="eyebrow reveal">Replaying a real failure</span>
+    <span class="eyebrow reveal">Illustrative example</span>
     <h2 class="reveal" style="margin:0 auto">One change window, start to finish.</h2>
-    <p class="intro reveal" style="margin:16px auto 0">Change CHG0044182 — 212 hosts, a live patch failure, diagnosed and rolled back before the window closed.</p>
+    <p class="intro reveal" style="margin:16px auto 0">An illustrative change window (not a customer event): a patch failure on a 212-host change, diagnosed and a rollback plan approved before the window closed.</p>
   </div>
   <div class="wrap" style="max-width:760px;margin-top:36px">
     <!-- interactive change-window preview -->
     <div class="dash reveal">
       <div class="dash-top">
         <span class="lbl"><span class="livedot"></span> CHG0044182 · 212 hosts</span>
-        <span class="tag">Replaying a real failure</span>
+        <span class="tag">Illustrative</span>
       </div>
       <div class="dash-body">
         <div class="chart" id="chart">
@@ -340,13 +340,12 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;back
         <div class="rows" id="rows">
           <div class="srow"><span class="sdot red"></span><div><div class="t">KB5041585 failed on 3 of 212 hosts</div><div class="m">01:14:02 · exit 0x800f0922</div></div></div>
           <div class="srow"><span class="sdot amber"></span><div><div class="t">Root cause matched — WinRE partition under 250 MB</div><div class="m">01:14:38 · servicing stack blocked</div></div></div>
-          <div class="srow"><span class="sdot amber"></span><div><div class="t">Cluster check — 2 of 3 are WSFC nodes</div><div class="m">01:15:11 · quorum held, patching paused on peer</div></div></div>
-          <div class="srow"><span class="sdot ok"></span><div><div class="t">Rollback complete on 3 hosts</div><div class="m">01:16:47 · audit entry written · change record updated</div></div></div>
+          <div class="srow"><span class="sdot amber"></span><div><div class="t">Cluster role from asset record — 2 of 3 are WSFC nodes</div><div class="m">01:15:11 · shown to the approver</div></div></div>
+          <div class="srow"><span class="sdot ok"></span><div><div class="t">Rollback plan approved for 3 hosts</div><div class="m">01:16:47 · audit entry written · change record updated</div></div></div>
         </div>
       </div>
       <div class="dash-stats">
-        <div><div class="v">2m 45s</div><div class="k">detect → rollback</div></div>
-        <div><div class="v ok">0</div><div class="k">failed rollbacks</div></div>
+        <div><div class="v">2m 45s</div><div class="k">detect → approved plan</div></div> <div><div class="v ok">1</div><div class="k">named approver</div></div>
         <div><div class="v">1</div><div class="k">immutable record</div></div>
       </div>
     </div>
@@ -357,9 +356,9 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;back
 <section class="metrics">
   <div class="wrap">
     <div class="metrics-inner reveal">
-      <div class="metric"><div class="v">215</div><div class="k">Failure patterns</div></div>
+      <div class="metric"><div class="v">4</div><div class="k">Classifier stages</div></div>
       <div class="metric"><div class="v">7</div><div class="k">Platforms covered</div></div>
-      <div class="metric"><div class="v">&lt;<span class="u">3</span>min</div><div class="k">Signal → remediation</div></div>
+      <div class="metric"><div class="v">100%</div><div class="k">Rollbacks human-approved</div></div>
       <div class="metric"><div class="v">ap-south-1</div><div class="k">AWS Mumbai residency</div></div>
     </div>
   </div>
@@ -370,12 +369,12 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;back
   <div class="wrap">
     <span class="eyebrow reveal">What we do</span>
     <h2 class="reveal">Diagnosis, not alerts.</h2>
-    <p class="intro reveal">Monitoring tells you something broke. Our products tell you what broke it, what to do, and then do it — with a record of every decision.</p>
+    <p class="intro reveal">Monitoring tells you something broke. Our products tell you what broke it and what to do, and prepare the fix for your approval — with a record of every decision.</p>
     <div class="feat-grid">
       <div class="feat reveal">
         <span class="idx">01 / Diagnosis</span>
         <h3>Root cause, before the window closes</h3>
-        <p>Agent signals are matched against 215 documented failure patterns across seven platforms — anchored on the error code and failing component, so you get a specific cause, not a category.</p>
+        <p>Agent signals are matched against a curated corpus of failure patterns across seven platforms — anchored on the error code and failing component, so you get a specific cause, not a category.</p>
         <a class="go" href="patchmortem.html">See how it works <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="feat reveal">
@@ -399,7 +398,7 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;back
   <div class="wrap" style="text-align:center">
     <span class="eyebrow reveal">PatchMortem pricing</span>
     <h2 class="reveal" style="margin:0 auto">Transparent pricing, in INR.</h2>
-    <p class="intro reveal" style="margin:16px auto 0">30-day free trial on all plans. PatchMortem will be soon available on AWS Marketplace against your committed EDP spend.</p>
+    <p class="intro reveal" style="margin:16px auto 0">Every engagement starts with a scoped pilot. We plan to list PatchMortem on AWS Marketplace, so you can use your committed EDP spend.</p>
     <div class="toggle reveal" id="billToggle">
       <button class="on" data-bill="mo">Monthly</button>
       <button data-bill="yr">Yearly <span class="save">2 months free</span></button>
@@ -411,13 +410,13 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;back
         <div class="cap">up to 500 endpoints</div>
         <ul>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Semantic patch-failure classification</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Automated rollback execution</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Rollback planning with approval workflow</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>HMAC audit trail · 365-day retention</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>SCCM, Intune, ManageEngine</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Intune, ManageEngine, NinjaOne</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Email alerts</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Standard support (business hours)</li>
         </ul>
-        <a class="btn btn-ghost" href="contact.html">Start free trial</a>
+        <a class="btn btn-ghost" href="pilot.html">Request a pilot</a>
       </div>
       <div class="plan pop reveal">
         <span class="ribbon">Most popular</span>
@@ -428,14 +427,14 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;back
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Everything in Starter</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Predictive failure intelligence</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Compliance reporting · RBI, PCI-DSS, SEBI</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>vSphere + Kubernetes support</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>VMware ESXi and Kubernetes failure patterns</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>ServiceNow / Jira sync · RBAC</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Role-based access control</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Dedicated success manager</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>24×7 priority support</li>
           
         </ul>
-        <a class="btn btn-primary" href="contact.html">Start free trial</a>
+        <a class="btn btn-primary" href="pilot.html">Request a pilot</a>
       </div>
       <div class="plan reveal">
         <div class="pname">Elite</div>
@@ -443,13 +442,13 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;back
         <div class="cap">unlimited endpoints</div>
         <ul>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Everything in Enterprise</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>On-premise deployment option</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Private deployment for qualifying enterprises (on request)</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Custom compliance frameworks</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>SLA-backed uptime · dedicated engineering</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Dedicated engineering support</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Custom integrations</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Executive business reviews</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>VAPT report sharing</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>VAPT report sharing (once available)</li>
         </ul>
         <a class="btn btn-ghost" href="contact.html">Contact sales</a>
       </div>
@@ -500,11 +499,11 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;back
     <span class="eyebrow reveal">FAQ</span>
     <h2 class="reveal">Questions procurement will ask.</h2>
     <div class="faq" id="faq">
-      <div class="qa reveal"><button>What does PatchMortem actually do?<span class="plus"></span></button><div class="ans"><p>When a patch fails during a change window, it identifies the root cause by matching the failure against 215 documented patterns, executes the correct rollback where that is safe, and writes an append-only audit record of every decision. It reacts to your patch schedule — it does not set one.</p></div></div>
-      <div class="qa reveal"><button>Agent or agentless?<span class="plus"></span></button><div class="ans"><p>Both. Agentless integrates via webhook from your existing tool (Intune, SCCM, ManageEngine) and deploys in about a day. The agent captures raw system-log signal directly from the endpoint for higher-confidence classification and the full set of 60+ rollback methods. Most BFSI estates start agentless.</p></div></div>
-      <div class="qa reveal"><button>Where is our data stored?<span class="plus"></span></button><div class="ans"><p>All data is stored and processed in AWS ap-south-1 (Mumbai, India). The agent is code-signed and outbound-only — it opens no inbound connections to your endpoints. Sub-processors are disclosed in the DPA under the DPDP Act 2023.</p></div></div>
+      <div class="qa reveal"><button>What does PatchMortem actually do?<span class="plus"></span></button><div class="ans"><p>When a patch fails during a change window, it identifies the root cause by matching the failure against a curated corpus of known patterns, recommends the right rollback for a named approver, and writes an append-only audit record of every decision. It reacts to your patch schedule — it does not set one.</p></div></div>
+      <div class="qa reveal"><button>Agent or agentless?<span class="plus"></span></button><div class="ans"><p>Both. Agentless integrates via webhook from your existing tool (Intune, ManageEngine, NinjaOne) and deploys in about a day. The agent captures raw system-log signal directly from the endpoint for higher-confidence classification and rollback planning without depending on a tool API. Most BFSI estates start agentless.</p></div></div>
+      <div class="qa reveal"><button>Where is our data stored?<span class="plus"></span></button><div class="ans"><p>All data is stored and processed in AWS ap-south-1 (Mumbai, India). Optional AI-assisted analysis sends anonymised excerpts to model providers outside India, only with your opt-in (off by default). The agent is outbound-only — it opens no inbound connections to your endpoints — and its Linux packages are signed with published checksums. Sub-processors are listed in the DPA under the DPDP Act 2023.</p></div></div>
       <div class="qa reveal"><button>How does the audit trail satisfy an auditor?<span class="plus"></span></button><div class="ans"><p>Every detection, classification, approval and rollback is written to an append-only, HMAC-SHA256 cryptographically chained log, built for RBI IT Master Direction 2023 §13. Tamper with one record and the chain breaks. Exports are available for RBI, PCI-DSS, SEBI and IRDAI.</p></div></div>
-      <div class="qa reveal"><button>Do you hold SOC 2 or ISO 27001?<span class="plus"></span></button><div class="ans"><p>SOC 2 Type I is in progress. The underlying controls are already running — data residency in ap-south-1, code-signed outbound-only agent, append-only audit chain, least-privilege access, SSO and RBAC — and we'll share the report when the audit completes rather than imply a certification we don't yet hold.</p></div></div>
+      <div class="qa reveal"><button>Do you hold SOC 2 or ISO 27001?<span class="plus"></span></button><div class="ans"><p>Not yet. SOC 2 Type I is planned. Many of the underlying controls are already running — data residency in ap-south-1, an outbound-only agent with signed Linux packages, append-only audit chain, least-privilege access and RBAC — and we'll share the report when the audit completes rather than imply a certification we don't yet hold.</p></div></div>
     </div>
   </div>
 </section>
