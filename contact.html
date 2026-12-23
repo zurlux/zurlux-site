@@ -393,7 +393,12 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;back
           <label for="cw">Do not fill this in</label>
           <input id="cw" type="text" name="company_website" tabindex="-1" autocomplete="off">
         </div>
-        <button class="btn btn-primary" type="submit" id="cbtn" style="width:100%;justify-content:center">Send</button>
+        <div class="consent" style="margin:6px 0 18px">
+<p style="font-size:12px;color:var(--faint);line-height:1.6;margin:0">We use these details only to reply to your enquiry and, if you ask, to arrange a pilot. They go to our form and email provider (Google) and are kept for up to 12 months after our last contact, then deleted. You can ask to see, correct or delete them, or withdraw your consent, at <a href="mailto:privacy@zurlux.com">privacy@zurlux.com</a>. Details are in our <a href="privacy.html">Privacy Notice</a>.</p>
+<label style="display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--silver);margin-top:8px;line-height:1.5;cursor:pointer"><input type="checkbox" id="cconsent" style="margin-top:3px;flex:none"> <span>I agree to Zurlux Technologies Pvt Ltd using these details to reply to my enquiry, as described above. (Required)</span></label>
+<label style="display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--silver);margin-top:8px;line-height:1.5;cursor:pointer"><input type="checkbox" id="cupdates" style="margin-top:3px;flex:none"> <span>Also send me occasional product updates. I can unsubscribe at any time. (Optional)</span></label>
+</div>
+<button class="btn btn-primary" type="submit" id="cbtn" style="width:100%;justify-content:center">Send</button>
         <p class="form-note" id="cnote">We reply from hello@zurlux.com, usually within a business day.</p>
       </form>
     </div>
@@ -461,11 +466,15 @@ if(form)form.addEventListener('submit',function(e){
     size:(document.getElementById('s')||{}).value||"",
     message:(document.getElementById('m')||{}).value||"",
     company_website:(document.getElementById('cw')||{}).value||"",
+    consent:!!(document.getElementById('cconsent')||{}).checked,
+    marketing_opt_in:!!(document.getElementById('cupdates')||{}).checked,
+    consent_notice_version:"2026-12-23",
     source:"zurlux.com"+location.pathname,
     submittedAt:new Date().toISOString()
   };
   if(!data.name.trim()||!data.email.trim()){note.textContent='Please add your name and work email.';note.style.color='#E0655A';return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){note.textContent='That email address does not look right.';note.style.color='#E0655A';return;}
+  if(!data.consent){note.textContent='Please tick the box to let us use your details to reply.';note.style.color='#E0655A';return;}
   btn.disabled=true;btn.textContent='Sending…';note.textContent='';
   fetch("https://script.google.com/macros/s/AKfycbxFasikwN7zTKLmEFhzvm5jgmxFyd9U-4CW9Q2WJsyEIQ9HTOFiFv_vsnNrzkxhEmSx/exec",{
     method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data),redirect:"follow"
